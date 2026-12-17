@@ -19,10 +19,9 @@ df = pd.DataFrame({
     "is_returned": rng.choice([False, False, False, True], size=rows),
 })
 
-# Inject realistic messy data to practice cleaning
 df.loc[4, "quantity"] = np.nan
 df.loc[19, "unit_price"] = np.nan
-df = pd.concat([df, df.iloc[[2]]], ignore_index=True)  # duplicate row
+df = pd.concat([df, df.iloc[[2]]], ignore_index=True)  
 
 df.to_csv("retail_sales.csv", index=False)
 print("Saved retail_sales.csv with shape:", df.shape)
